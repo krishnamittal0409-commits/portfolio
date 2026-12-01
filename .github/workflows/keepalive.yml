@@ -1,0 +1,14 @@
+name: Keep Supabase Alive
+
+on:
+  schedule:
+    # Run every 3 days at 00:00 UTC to prevent Supabase free-tier 7-day pause
+    - cron: "0 0 */3 * *"
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping portfolio keepalive endpoint
+        run: curl -fsS https://krishna-mittal-portfolio-mu.vercel.app/api/keepalive
